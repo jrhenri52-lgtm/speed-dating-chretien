@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation Speed Dating</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PAGE D'INVITATION */
+        .invitation-page {
+            display: block;
+        }
+
+        .invitation-page.hidden {
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .invitation-content {
+            padding: 40px 35px;
+        }
+
+        .invitation-message {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .invitation-message p {
+            margin-bottom: 20px;
+        }
+
+        .invitation-message .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .event-box {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .event-box h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .detail-item span {
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        .benefits {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .benefits h4 {
+            color: #f57c00;
+            margin-bottom: 12px;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .benefits li {
+            padding: 8px 0;
+            color: #666;
+        }
+
+        .benefits li:before {
+            content: "✨ ";
+            margin-right: 8px;
+        }
+
+        .btn-register {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        /* PAGE DE FORMULAIRE */
+        .form-page {
+            display: none;
+        }
+
+        .form-page.active {
+            display: block;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .form-container {
+            padding: 40px 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* PAGE DE CONFIRMATION */
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-page.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .success-page h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .success-page p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            color: #667eea;
+            text-decoration: none;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE 1: INVITATION -->
+        <div class="invitation-page" id="invitationPage">
+            <div class="header">
+                <div class="heart-icon">✝️💕</div>
+                <h1>Vous êtes invité(e) !</h1>
+                <p>Une rencontre guidée par la foi...</p>
+            </div>
+
+            <div class="invitation-content">
+                <div class="invitation-message">
+                    <p>Cher(e) frère/sœur en Christ,</p>
+                    <p><em>"Il n'est pas bon que l'homme soit seul" - Genèse 2:18</em></p>
+                    <p>Vous êtes célibataire et cherchez à rencontrer d'autres chrétiens qui partagent vos <span class="highlight">valeurs et votre foi</span> ?</p>
+                    <p>Rejoignez-nous pour une soirée de <span class="highlight">Speed Dating Chrétien</span> où vous rencontrerez des célibataires engagés dans leur foi, dans une ambiance respectueuse et bienveillante.</p>
+                </div>
+
+                <div class="event-box">
+                    <h3>📅 Détails de l'événement</h3>
+                    <div class="detail-item">
+                        <span>📍</span>
+                        <div><strong>Lieu :</strong> La Maison De la Transformation, Cotonou</div>
+                    </div>
+                    <div class="detail-item">
+                        <span>🗓️</span>
+                        <div><strong>Date :</strong> Vendredi 31 janvier 2026</div>
+                    </div>
+                    <div class="detail-item">
+                        <span>⏰</span>
+                        <div><strong>Horaire :</strong> 18h00 - 20h00</div>
+                    </div>
+                    <div class="detail-item">
+                        <span>👥</span>
+                        <div><strong>Participants :</strong> Places limitées</div>
+                    </div>
+                    <div class="detail-item">
+                        <span>💰</span>
+                        <div><strong>Tarif :</strong> 1 000 FCFA/personne</div>
+                    </div>
+                </div>
+
+                <div class="benefits">
+                    <h4>🎁 Ce qui vous attend :</h4>
+                    <ul>
+                        <li>Rencontres de 5 minutes avec chaque participant chrétien</li>
+                        <li>Ambiance respectueuse et bienveillante centrée sur les valeurs chrétiennes</li>
+                        <li>Temps de louange et de partage</li>
+                        <li>Rafraîchissements offerts</li>
+                        <li>Questions guidées pour faciliter les échanges authentiques</li>
+                        <li>Possibilité de rencontrer un(e) partenaire qui partage votre foi</li>
+                    </ul>
+                </div>
+
+                <div class="invitation-message">
+                    <p style="font-weight: 600; color: #667eea; font-size: 20px;">
+                        "Celui qui trouve une femme trouve le bonheur" - Proverbes 18:22 ✨
+                    </p>
+                    <p>Prêt(e) à faire confiance à Dieu pour vos rencontres ? Les places sont limitées !</p>
+                </div>
+
+                <button class="btn-register" onclick="showForm()">
+                    ✨ Je m'inscris maintenant ! ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: FORMULAIRE -->
+        <div class="form-page" id="formPage">
+            <div class="form-header">
+                <h2>📝 Formulaire d'inscription</h2>
+                <p>Quelques informations pour finaliser votre inscription</p>
+            </div>
+
+            <div class="form-container">
+                <form id="registrationForm" action="https://formsubmit.co/jrhenri52@gmail.com" method="POST">
+                    <!-- Configuration FormSubmit -->
+                    <input type="hidden" name="_subject" value="Nouvelle inscription Speed Dating Chrétien">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://votre-site.com/#success">
+                    
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" name="Nom_complet" required placeholder="Votre nom et prénom">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="Email" required placeholder="votre@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Téléphone (WhatsApp) *</label>
+                        <input type="tel" id="telephone" name="Telephone_WhatsApp" required placeholder="+229 XX XX XX XX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Âge *</label>
+                        <input type="number" id="age" name="Age" required min="18" max="99" placeholder="25">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre">Je suis *</label>
+                        <select id="genre" name="Je_suis" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="Frère">Un frère</option>
+                            <option value="Sœur">Une sœur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recherche">Je recherche *</label>
+                        <select id="recherche" name="Je_recherche" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="Frère">Un frère</option>
+                            <option value="Sœur">Une sœur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eglise">Église/Dénomination (optionnel)</label>
+                        <input type="text" id="eglise" name="Eglise_Denomination" placeholder="Nom de votre église">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="engagement">Niveau d'engagement spirituel *</label>
+                        <select id="engagement" name="Engagement_spirituel" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="Nouveau converti">Nouveau converti</option>
+                            <option value="Chrétien engagé">Chrétien engagé</option>
+                            <option value="Serviteur/Leader">Serviteur/Leader dans l'église</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attentes">Vos attentes pour cette soirée (optionnel)</label>
+                        <textarea id="attentes" name="Attentes" placeholder="Que recherchez-vous dans cette rencontre ?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        Confirmer mon inscription ✝️
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PAGE 3: CONFIRMATION -->
+        <div class="success-page" id="successPage">
+            <div class="success-icon">✅</div>
+            <h2>Inscription confirmée !</h2>
+            <p>Que Dieu bénisse votre démarche, <strong id="confirmName"></strong> !</p>
+            <p>Vous recevrez un email de confirmation à <strong id="confirmEmail"></strong> avec tous les détails de l'événement.</p>
+            <p style="margin-top: 30px; font-size: 18px; color: #667eea; font-weight: 600;">
+                "Confie-toi en l'Éternel de tout ton cœur" - Proverbes 3:5 ✝️
+            </p>
+            <p style="margin-top: 20px; color: #999; font-size: 14px;">
+                À très bientôt pour cette belle rencontre !
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showForm() {
+            document.getElementById('invitationPage').classList.add('hidden');
+            document.getElementById('formPage').classList.add('active');
+        }
+
+        // Vérifier si on revient après soumission
+        if (window.location.hash === '#success') {
+            document.getElementById('invitationPage').classList.add('hidden');
+            document.getElementById('formPage').classList.remove('active');
+            document.getElementById('successPage').classList.add('active');
+            
+            // Nettoyer l'URL
+            history.replaceState(null, null, ' ');
+        }
+
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi en cours...';
+        });
+    </script>
+</body>
+</html>
